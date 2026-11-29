@@ -13,5 +13,6 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <stddef.h>
+#include <elf.h>
 
 #endif

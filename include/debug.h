@@ -91,9 +91,9 @@ static inline void call_or_return(const char *name, u32 line, b8 call) {
 }
 
 #ifdef DEBUG
-#define CALL call_or_return(__FUNCTION__, __LINE__, true)
-#define RETURN call_or_return(__FUNCTION__, __LINE__, false); return
-#define RETURN_VAL(x) call_or_return(__FUNCTION__, __LINE__, false); return (x)
+#define CALL call_or_return(__func__, __LINE__, true)
+#define RETURN call_or_return(__func__, __LINE__, false); return
+#define RETURN_VAL(x) call_or_return(__func__, __LINE__, false); return (x)
 #else
 #define CALL
 #define RETURN(x) return (x)

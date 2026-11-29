@@ -35,6 +35,7 @@ static inline void linux_file_open(const char *file_path,
   error_set(e, SUCCESS, NULL);
 }
 
+// TODO: Could use mmap.
 static inline void linux_file_read(i32 file_descriptor, void *data, u32 num_bytes, error *e) {
   u32 num_bytes_read = read(file_descriptor, data, num_bytes);
   if (num_bytes_read != num_bytes) {

@@ -1,5 +1,5 @@
 all:
-	gcc main.c -o asm -g -O0 -std=c11
+	gcc rewrite.c -o asm -g -O0 -std=c11
 
 test:
 	gcc main.c -S -o main.s -O3 -fno-asynchronous-unwind-tables -fno-unwind-tables -masm=intel

@@ -12,8 +12,8 @@ File reading/writing
 */
 
 struct file {
-  const char *path;
-        i8   *data;
+  char const *path;
+  i8         *data;
 
   u32 bytes_reserved;
   u32 bytes_used;
@@ -49,7 +49,6 @@ static inline void file_change_path(file *f, const char *path) {
   error_set(&f->err, NO_ERROR_YET, NULL);
 }
 
-// TODO: don't copy. just unmap when closing.
 static inline void file_read_into_memory(file *f) {
   i32 file_descriptor;
   error e;
@@ -120,13 +119,13 @@ static inline void file_write_to_disk(file *f) {
   CALL;
   FILE_PANIC_IF_ERROR(f);
 
-  error e = { .type = SUCCESS, .message = NULL };
+  error e = { .message = NULL, .type = SUCCESS, };
   i32 file_descriptor;
 
   os_file_open(f->path, O_RDWR | O_CREAT, &file_descriptor, NULL, 0xffffffff, &e);
   if (e.type == FAILED) {
     f->err = e;
-    goto _file_write_to_disk_return;
+    RETURN;
   }
 
   os_file_write(file_descriptor, f->data, f->bytes_used, &e);
@@ -136,7 +135,6 @@ static inline void file_write_to_disk(file *f) {
     f->err = e;
   }
 
-_file_write_to_disk_return:
   RETURN;
 }
 
@@ -188,6 +186,11 @@ static inline void file_location_move_until(file_location *location, file *f, u3
     file_location_next(location, file_read_byte(f, start_index + current_index));
   }
   RETURN;
+}
+
+static inline void file_location_reset(file_location *location) {
+  location->line = 1;
+  location->column = 1;
 }
 
 #endif
