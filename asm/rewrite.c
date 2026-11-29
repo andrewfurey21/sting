@@ -376,24 +376,29 @@ void tokens_display(Tokens *tokens) {
       case TT_ERROR: case TT_UNKNOWN: PANIC("Cannot display error or unknown token type.");
 
       case TT_IDENTIFIER:
-        printf(RED("Identifier")": %*.s", t.bytes_used, tokens->f->data + t.byte_index);
+        printf(RED("Identifier: "));
         break;
 
       case TT_INTEGER_LITERAL:
-        printf(GREEN("Integer")": %*.s", t.bytes_used, tokens->f->data + t.byte_index);
+        printf(GREEN("Integer: "));
         break;
 
       case TT_CHAR_LITERAL:
-        printf(BLUE("Character")": %*.s", t.bytes_used, tokens->f->data + t.byte_index);
+        printf(BLUE("Character: "));
         break;
 
       case TT_STRING_LITERAL:
-        printf("String: %*.s", t.bytes_used, tokens->f->data + t.byte_index);
+        printf(MAGENTA("String: "));
         break;
 
-      default: printf(YELLOW("%.*s"), t.bytes_used, tokens->f->data + t.byte_index);
+      case TT_NEWLINE:
+        printf(YELLOW("newline")"\n");
+        continue;
+
+      default: printf(CYAN("Other: "));
     }
-    printf("\n");
+
+    printf("\"%.*s\".\n", t.bytes_used, tokens->f->data + t.byte_index);
   }
 }
 
